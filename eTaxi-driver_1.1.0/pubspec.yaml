@@ -1,0 +1,131 @@
+name: e_taxi
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+version: 1.1.0+5
+
+environment:
+  sdk: ^3.9.0
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  http:
+  get: ^4.7.3
+  flutter_screenutil: ^5.9.3
+  http_interceptor: ^3.0.0
+  shared_preferences: ^2.2.3
+  rxdart: ^0.28.0
+  flutter_svg: ^2.0.10+1
+  connectivity_plus:
+  country_pickers: ^3.0.1
+  image_picker: ^1.2.0
+  camera: ^0.12.1
+  path_provider: ^2.1.5
+  google_maps_flutter: ^2.12.3
+  location: ^10.0.2
+  geocoding: ^5.0.0
+  flutter_polyline_points: ^3.0.1
+  cached_network_image:
+  sign_in_with_apple: ^8.2.0
+  firebase_core: ^4.0.0
+  google_sign_in: ^7.2.0
+  firebase_auth: ^6.0.2
+  uuid: ^4.6.0
+  skeletonizer: ^3.0.0
+  intl: ^0.20.2
+  firebase_messaging: ^16.0.2
+  flutter_local_notifications: ^22.3.1
+  geolocator: ^14.0.2
+  web_socket_channel: ^3.0.3
+  flutter_rating_bar:
+  dotted_line: ^3.2.3
+  dotted_border: ^3.1.0
+  url_launcher: ^6.3.2
+  jwt_decoder: ^2.0.1
+  flutter_staggered_grid_view: ^0.7.0
+  share_plus: ^13.3.0
+  fl_chart: ^1.2.0
+  permission_handler: ^13.0.2
+  open_file: ^4.0.0
+  country_phone_validator: ^1.0.1
+  webview_flutter: ^4.13.0
+  flutter_html: ^3.0.0
+  map_launcher: ^6.0.0
+  carousel_slider: ^5.1.1
+  in_app_review:
+  sms_autofill: ^2.4.1
+  otp_text_field: ^1.1.3
+  shimmer: ^4.0.0
+  pin_code_fields: ^10.0.0
+  package_info_plus: ^10.2.1
+
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  change_app_package_name: ^1.5.0
+
+# flutter_html 3.0.0 reaches into html's private query_selector.dart for a
+# top-level `matches()` function that html 0.15.7 removed (moved to
+# SelectorEvaluator.matches), breaking the build. Pin to the last version
+# that still has it until flutter_html publishes a fix.
+dependency_overrides:
+  html: 0.15.6
+
+flutter_launcher_icons:
+    android: true
+    ios: true
+    image_path: "assets/icons/ic_launcher.png"
+    adaptive_icon_foreground: "assets/icons/foreground.png"
+    adaptive_icon_background: "#F1A309"  # Change to your brand color
+    remove_alpha_ios: true
+
+flutter:
+
+  uses-material-design: true
+
+
+  assets:
+    - assets/font/
+    - assets/images/
+    - assets/images/brand/
+    - assets/images/onboarding/
+    - assets/images/location/
+    - assets/images/document/
+    - assets/images/vehicles/
+    - assets/images/trip/
+    - assets/images/account/
+    - assets/images/dialogs/
+    - assets/images/status/
+    - assets/images/other_images/
+    - assets/images/flags/
+    - assets/images/safety/
+    - assets/images/arrows/
+    - assets/images/auth/
+    - assets/images/payment/
+    - assets/
+
+
+
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/font/OutfitRegular.ttf
+          weight: 400
+        - asset: assets/font/OutfitMedium.ttf
+          weight: 500
+        - asset: assets/font/OutfitSemiBold.ttf
+          weight: 600
+        - asset: assets/font/OutfitBold.ttf
+          weight: 700

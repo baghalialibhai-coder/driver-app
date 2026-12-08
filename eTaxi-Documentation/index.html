@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>e-Taxi Documentation</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fbfbfd;
+            --paper: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: rgba(2, 6, 23, 0.10);
+            --shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+            --accent: #f59e0b;
+            --code-bg: #0b1220;
+            --code-text: #e5e7eb;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji",
+                "Segoe UI Emoji";
+            line-height: 1.65;
+            color: var(--text);
+            background: radial-gradient(1200px 800px at 20% -10%, rgba(245, 158, 11, 0.14), transparent 60%),
+                radial-gradient(1000px 700px at 90% 10%, rgba(14, 165, 233, 0.10), transparent 55%), var(--bg);
+            overflow-x: hidden;
+        }
+
+        .doc-shell {
+            width: min(1400px, 100%);
+            max-width: none;
+            margin: 0 auto;
+            padding: 40px 18px 64px;
+        }
+
+        .layout {
+            display: block;
+        }
+
+        .doc {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 28px 22px;
+        }
+
+        .toc {
+            background: color-mix(in srgb, var(--paper) 92%, white 8%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 10px 26px rgba(2, 6, 23, 0.06);
+            padding: 14px 14px;
+            margin: 0 0 14px;
+        }
+
+        .toc-title {
+            margin: 0 0 10px;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .toc a {
+            display: block;
+            text-decoration: none;
+            color: color-mix(in srgb, var(--text) 85%, black 15%);
+            padding: 7px 10px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            line-height: 1.25;
+        }
+
+        .toc a.toc-sub {
+            padding-left: 18px;
+            font-size: 0.96em;
+            color: color-mix(in srgb, var(--muted) 95%, black 5%);
+        }
+
+        .toc a:hover,
+        .toc a:focus-visible {
+            background: color-mix(in srgb, var(--accent) 12%, white 88%);
+            border-color: color-mix(in srgb, var(--accent) 35%, white 65%);
+            outline: none;
+        }
+
+        @media (min-width: 900px) {
+            .doc-shell {
+                padding: 56px 24px 84px;
+            }
+
+            .layout {
+                display: grid;
+                grid-template-columns: 260px minmax(0, 1fr);
+                gap: 18px;
+                align-items: start;
+            }
+
+            .toc {
+                position: sticky;
+                top: 18px;
+                max-height: calc(100vh - 36px);
+                overflow: auto;
+                margin: 0;
+            }
+
+            .doc {
+                padding: 40px 44px;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            line-height: 1.2;
+            margin: 26px 0 10px;
+            scroll-margin-top: 18px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 3.2vw, 38px);
+            letter-spacing: -0.02em;
+            margin-top: 6px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: clamp(18px, 2.1vw, 24px);
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: 18px;
+        }
+
+        h4 {
+            font-size: 16px;
+        }
+
+        h5 {
+            font-size: 14px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        p {
+            margin: 10px 0;
+            color: color-mix(in srgb, var(--text) 92%, black 8%);
+            overflow-wrap: anywhere;
+        }
+
+        a,
+        a:visited {
+            color: rgba(217, 119, 6, 1);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* TOC: never use global visited-link orange, or every clicked item stays "active" */
+        .toc a,
+        .toc a:visited {
+            color: color-mix(in srgb, var(--text) 85%, black 15%);
+            text-decoration: none;
+        }
+
+        .toc a.toc-sub,
+        .toc a.toc-sub:visited {
+            color: color-mix(in srgb, var(--muted) 95%, black 5%);
+        }
+
+        a:hover,
+        a:focus-visible {
+            color: rgba(180, 83, 9, 1);
+        }
+
+        .toc a:hover,
+        .toc a:focus-visible {
+            color: color-mix(in srgb, var(--text) 85%, black 15%);
+        }
+
+        .toc a.toc-sub:hover,
+        .toc a.toc-sub:focus-visible {
+            color: color-mix(in srgb, var(--muted) 95%, black 5%);
+        }
+
+        /* Single "current section" item — orange text + tinted background like hover */
+        .toc a.is-current,
+        .toc a.is-current:visited {
+            color: rgba(217, 119, 6, 1);
+            font-weight: 600;
+            background: color-mix(in srgb, var(--accent) 14%, white 86%);
+            border-color: color-mix(in srgb, var(--accent) 38%, white 62%);
+        }
+
+        .toc a.toc-sub.is-current,
+        .toc a.toc-sub.is-current:visited {
+            color: rgba(217, 119, 6, 1);
+        }
+
+        .toc a.is-current:hover,
+        .toc a.is-current:focus-visible {
+            color: rgba(180, 83, 9, 1);
+            background: color-mix(in srgb, var(--accent) 18%, white 82%);
+        }
+
+        ul,
+        ol {
+            margin: 10px 0 14px 22px;
+            padding: 0;
+        }
+
+        li {
+            margin: 6px 0;
+        }
+
+        strong {
+            color: #0b1220;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 14px 0;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.10);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--paper);
+            display: block;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        td,
+        th {
+            padding: 12px 12px;
+            vertical-align: top;
+            min-width: 140px;
+        }
+
+        /* Prevent accidental long strings from causing horizontal scroll */
+        code,
+        pre {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        pre {
+            margin: 14px 0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--code-bg);
+            color: var(--code-text);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: 0 10px 28px rgba(2, 6, 23, 0.20);
+            overflow: auto;
+        }
+
+        pre code {
+            color: inherit;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.55;
+            white-space: pre;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-shell">
+        <div class="layout">
+            <nav class="toc" aria-label="Contents">
+                <div class="toc-title">Contents</div>
+                <a href="#top">e-Taxi Documentation</a>
+                <a href="#introduction">Introduction</a>
+                <a href="#prerequisite">Prerequisite</a>
+                <a href="#installation-steps">Installation Steps</a>
+                <a href="#general-settings">General Settings</a>
+                <a href="#msg91-setup">MSG91 Setup for OTP Provider</a>
+                <a href="#flutter-java-setup">Flutter and Java JDK Setup Guide</a>
+                <a href="#change-app-version">How to change app version</a>
+                <a href="#firebase-integration">Integrate with Firebase</a>
+                <a class="toc-sub" href="#firebase-phone-auth-otp">Firebase Phone Auth (OTP)</a>
+                <a class="toc-sub" href="#auth-email-password">Email/Password Sign-In</a>
+                <a class="toc-sub" href="#auth-google-signin">Google Sign-In</a>
+                <a class="toc-sub" href="#auth-apple-signin">Apple Sign-In</a>
+                <a class="toc-sub" href="#notification-setup">Notification Setup</a>
+                <a href="#integrate-admin-panel">Integrate with Admin Panel</a>
+                <a href="#change-app-logo">Change App Logo</a>
+                <a href="#change-app-name">Change App Name</a>
+                <a href="#change-splash">Change Splash Screen</a>
+                <a href="#change-images">Change Images</a>
+                <a href="#default-country-code">Default Country Code</a>
+                <a href="#run-app">Run This App</a>
+                <a href="#change-theme">Change App Theme</a>
+                <a href="#change-font">Change Font</a>
+                <a href="#add-languages">Add Languages</a>
+                <a href="#default-language">Change Default Language</a>
+                <a href="#generate-release">Generate Release Version</a>
+                <a href="#app-deployment">App Deployment</a>
+                <a href="#change-log">Change Log</a>
+                <a href="#need-help">Need Help?</a>
+            </nav>
+
+            <main class="doc">
+            <h1 id="top">e-Taxi Documentation</h1>
+
+            <h1 id="introduction">Introduction</h1>
+<p>Welcome to the e-Taxi documentation! This guide will help you setup and use e-Taxi, a comprehensive ride-hailing
+    platform.</p>
+<h2>What is e-Taxi?</h2>
+<p>eTaxi is a ride-hailing platform that connects passengers with drivers through mobile apps, featuring real-time
+    booking, GPS tracking, multiple payment gateways, wallet system, and an admin panel for managing operations. The
+    platform supports multiple ride types (Bike, Car, Premium, Rikshaw), city-wise fare configuration, driver matching
+    algorithms,</p>
+<p>commission management, promo codes, referral system, and customer support tools to provide a complete taxi booking
+    solution.</p>
+<h2>Components</h2>
+<ul>
+    <li><strong>Admin Panel</strong> - Complete administrative interface built with <strong>Laravel</strong> and
+        <strong>Filament</strong> for managing users, drivers, rides, fare configurations, and platform operations</li>
+    <li><strong>Backend API</strong> - RESTful API backend built with <strong>Laravel Framework 12.0</strong> that powers
+        mobile applications for both passengers and drivers</li>
+</ul>
+<h2>Getting Started</h2>
+<p>The documentation is organized into several sections:</p>
+<ol>
+    <li><strong>Admin Panel Setup</strong> - Instructions for setting up and configuring the Laravel Filament admin panel
+    </li>
+    <li><strong>Backend API Setup</strong> - Guide for setting up and configuring the Laravel backend API</li>
+    <li><strong>Support</strong> - How to get help and contact information. Thank you for choosing e-Taxi!</li>
+</ol>
+<h2>Prerequisites</h2>
+<h3>For Backend (Admin Panel &amp; API)</h3>
+<ol>
+    <li><strong>PHP Version:</strong> e-Taxi backend is built using <strong>Laravel Framework 12.0</strong>, so you need PHP
+        version <strong>minimum 8.4 or higher </strong>installed on your server.</li>
+    <li><strong>Database:</strong>PostgreSQL with PostGIS extension(for spatial data support)or MySQL/MariaDB</li>
+    <li><strong>Composer:</strong>PHP dependency manager</li>
+    <li><strong>Node.js &amp; NPM: </strong>Required because <strong>Filament </strong>uses Vite for compiling CSS and
+        JavaScript assets. Filament requires Node.js for asset compilation during development and building production
+        assets.</li>
+</ol>
+<h3>For Mobile Application Development</h3>
+<ol>
+    <li><strong>Flutter Version : </strong>Flutter stable channel <strong>3.41.4</strong> SDK version</li>
+    <li><strong>Java Version : </strong>JDK version <strong>17</strong>(for Android development)</li>
+</ol>
+<p><strong>Note:</strong>You can use either a <strong>VPS server </strong>or <strong>shared hosting </strong>for the
+    backend, depending on your requirements. For production environments with high traffic, a VPS server is recommended
+    for better performance and control.</p>
+<h1 id="prerequisite"><br />Prerequisite</h1>
+<h2>Setup Admin Panel</h2>
+<h3>Upload Admin Panel code on server</h3>
+<ol>
+    <li>Unzip the code you will see the <strong>Admin Panel </strong>inside the zip.</li>
+    <li>Upload this folder content on your server in <strong>subdomain</strong>folder.</li>
+    <li>After uploading visit your domain url. You will see the installation wizard. Follow the instructions.</li>
+</ol>
+<h2>SystemRequirements</h2>
+<p><strong>PHPVersion:</strong>e-Taxi Admin panel is built using <strong>Laravel Framework12.0 </strong>so you need PHP
+    version <strong>minimum 8.4 or higher version </strong>installed on your server.</p>
+<h1 id="installation-steps"><br />Installation Steps</h1>
+<p>This guide will walk you through the complete installation process of e-Taxi platform on your server.</p>
+<h2>Prerequisites</h2>
+<p>Before starting the installation, ensure you have:</p>
+<ul>
+    <li><strong>PHP 8.4 or higher </strong>installed</li>
+    <li><strong>Composer</strong>(PHP dependency manager)-Required to install Filament and other dependencies</li>
+    <li><strong>Node.js&amp;NPM</strong>(version 16+recommended)-Required for Filament asset compilation</li>
+    <li><strong>MySQL/MariaDBDatabaseServer</strong>(version5.7+ or10.3+)</li>
+    <li><strong>WebServer</strong>(Apache or Nginx)</li>
+    <li><strong>RequiredPHPExtensions</strong>(see Server Requirements section below)</li>
+</ul>
+<p><strong>Note:</strong>e-Taxi uses <strong>Filament</strong>(v5.3+)as the admin panel framework, which will be
+    automatically installed via Composer.</p>
+<h2>Download and Extract Files</h2>
+<p>Download the e-Taxi package and extract it to your web server directory (e.g.,htdocs,</p>
+<p>public_html, or your domain folder).</p>
+<h2>Server Requirements &amp;Extensions</h2>
+<ol>
+    <li>Taxi requires specific PHP extensions to function properly. The installation process will check for these
+        requirements automatically.</li>
+</ol>
+<h3>RequiredPHPExtensions:</h3>
+<ul>
+    <li><strong>PHP 8.4+</strong> (minimum version)</li>
+    <li><strong>PDO</strong> - PHP Data Objects</li>
+    <li><strong>PDO_MySQL</strong> - MySQL database driver</li>
+    <li><strong>OpenSSL</strong> - For secure connections</li>
+    <li><strong>Mbstring</strong> - Multibyte string handling</li>
+    <li><strong>Tokenizer</strong> - Token parsing</li>
+    <li><strong>XML</strong> - XML processing</li>
+    <li><strong>Ctype</strong> - Character type checking</li>
+    <li><strong>JSON</strong> - JSON encoding/decoding</li>
+    <li><strong>BCMath</strong> - Arbitrary precision mathematics</li>
+    <li><strong>Fileinfo</strong> - File information</li>
+    <li><strong>GD</strong> or <strong>Imagick</strong> - Image processing</li>
+    <li><strong>Zip</strong> - Archive handling</li>
+    <li><strong>Curl</strong> - HTTP client</li>
+</ul>
+<p><strong>Note:</strong>The <strong>pdo_mysql </strong>extension is also required for database connectivity.</p>
+<p>If PHP version is lower than 8.4 or any extension is not installed, it will be highlighted in <strong>Red
+        color</strong>. You need to ensure that your server meets all requirements before proceeding.</p>
+<h2>Environment Configuration</h2>
+<p>Copy the file to.env:</p>
+<p><code>.env.example</code></p>
+<pre><code># On Linux/Mac
+cp .env.example .env
+
+# On Windows
+copy .env.example .env</code></pre>
+<p>Edit the file and configure the following:</p>
+<ul>
+    <li><strong>APP_NAME</strong> - Your application name</li>
+</ul>
+<p>.env</p>
+<ul>
+    <li><strong>APP_ENV</strong> - Environment (local, staging, production)</li>
+    <li><strong>APP_KEY</strong> - Application encryption key (generate using <code>php artisan key:generate</code>)</li>
+    <li><strong>APP_DEBUG</strong> - Debug mode (true for development, false for production)</li>
+    <li><strong>APP_URL</strong> - Your application URL</li>
+</ul>        
+<h2>Install Dependencies</h2>
+<p>Open your terminal/command prompt and navigate to the project directory, then run:</p>
+<pre><code># Install PHP dependencies (includes Filament admin panel)
+composer install
+
+# Install Node.js dependencies (required for Filament assets)
+npm install</code></pre>
+<p><strong>Note:</strong>The command will automatically install <strong>Filament</strong>(the admin</p>
+<p>panel framework) along with all other PHP dependencies. Filament is already included in the</p>
+<p><code>composer install</code></p>
+<p>project's file.</p>
+<p><code>composer.json</code></p>
+<h3>Install Filament Admin Panel</h3>
+<p>After installing dependencies, set up Filament:</p>
+<p><br /></p>
+<pre><code># Install Filament admin panel (if not already installed)
+php artisan filament:install --panels
+
+# Or upgrade Filament to the latest version
+php artisan filament:upgrade</code></pre>
+<p>This will:</p>
+<ul>
+    <li>Publish Filament configuration files</li>
+    <li>Set up the admin panel structure</li>
+    <li>Create necessary directories and assets</li>
+</ul>
+
+<h2>PermissionScreen</h2>
+<p>Makesure these folders have <strong>read &amp; write permissions</strong>:</p>
+<ul>
+    <li><code>storage/</code> - logs, cache, and uploaded files</li>
+    <li><code>storage/app/</code> - application storage</li>
+    <li><code>storage/framework/</code> - framework cache and sessions</li>
+    <li><code>storage/logs/</code> - application logs</li>
+    <li><code>bootstrap/cache/</code> - bootstrap cache files</li>
+</ul>
+<pre><code># Example (Linux/Mac)
+chmod -R 775 storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache</code></pre>
+<h3>Setting Permissions:</h3>
+<h5>On Linux/Mac:</h5>
+<p><strong>On Windows:</strong>Ensure the web server user has full control over these directories.</p>
+<p>If permissions are not set correctly, assign the set folders read &amp; write permissions before proceeding.</p>
+<h2>Generate Application Key</h2>
+<p>Generate the application encryption key:</p>
+<pre><code>php artisan key:generate</code></pre>
+<h2>Create Database</h2>
+<p>First, create a MySQL database for e-Taxi. You can do this using phpMyAdmin, MySQL command line, or any database
+    management tool.</p>
+<h3>Using MySQL Command Line:</h3>
+<pre><code>CREATE DATABASE etaxi_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;</code></pre>
+<p><strong>Using phpMyAdmin:</strong></p>
+<ol>
+    <li>Log in to phpMyAdmin</li>
+    <li>Click on "New" to create a new database</li>
+    <li>Enter database name:</li>
+</ol>
+<p>etaxi_db</p>
+<ol>
+    <li>Select collation:</li>
+</ol>
+<p>utf8mb4_unicode_ci</p>
+<ol>
+    <li>Click "Create"</li>
+</ol>
+<h2>DatabaseConfiguration</h2>
+<p>Configure your database connection in the file:</p>
+<p><code>.env</code></p>
+<pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=etaxi_db
+DB_USERNAME=your_username
+DB_PASSWORD=your_password</code></pre>
+<h5>Note:</h5>
+<ul>
+    <li>Replace with your actual database name.</li>
+</ul>
+<ul>
+    <li>Replace <code>DB_DATABASE</code>, <code>DB_USERNAME</code>, and <code>DB_PASSWORD</code> with your MySQL credentials.</li>
+    <li>If using a remote database, update <code>DB_HOST</code> accordingly.</li>
+</ul>
+<h2>Database Connection Status</h2>
+<p>Testyourdatabaseconnection:</p>
+<pre><code>php artisan migrate:status</code></pre>
+<p>If the connection is successful, you'll see the migration status. If there are errors, verify your</p>
+<p>database credentials in the file.</p>
+<p>.env</p>
+<h2>Run Database Migrations</h2>
+<p>Create the database tables:</p>
+<pre><code>php artisan migrate</code></pre>
+<h2>Seed Database (Optional)</h2>
+<p>Populatethedatabasewithinitialdata:</p>
+<pre><code>php artisan db:seed</code></pre>
+<p>This will create:</p>
+<ul>
+    <li>Default admin user</li>
+    <li>Initial settings</li>
+    <li>Sample data (if seeders are configured)</li>
+</ul>
+<h2>Build Frontend Assets</h2>
+<p>Compile the Filament admin panel assets. This step is essential for the admin panel to work correctly:</p>
+<pre><code># For development (with hot reload)
+npm run dev
+
+# For production (optimized build)
+npm run build</code></pre>
+<p><strong>Important: </strong>The Filament admin panel requires the set assets to be compiled. Without this step, the
+    admin panel interface will not load properly.</p>
+<h2>Configure Additional Services</h2>
+<h3>Pusher Configuration(forReal-time Features)</h3>
+<p>Add to your file:</p>
+<p><code>.env</code></p>
+<pre><code>BROADCAST_DRIVER=pusher
+PUSHER_APP_ID=your_app_id
+PUSHER_APP_KEY=your_app_key
+PUSHER_APP_SECRET=your_app_secret
+PUSHER_APP_CLUSTER=your_cluster</code></pre>
+<h3>Firebase CloudMessaging (FCM)</h3>
+<p>Add to your file:</p>
+<p><code>.env</code></p>
+<pre><code>FCM_SERVER_KEY=your_fcm_server_key
+FCM_PROJECT_ID=your_fcm_project_id
+FCM_MESSAGING_SENDER_ID=your_sender_id</code></pre>
+<h3>Google Maps API</h3>
+<p>Add to your file:</p>
+<p><code>.env</code></p>
+<pre><code>GOOGLE_PLACES_API_KEY=your_places_api_key
+GOOGLE_GEOCODING_API_KEY=your_geocoding_api_key</code></pre>
+<h3>Payment Gateways</h3>
+<p>Configure payment gateway credentials:</p>
+<pre><code>RAZORPAY_KEY=your_razorpay_key
+RAZORPAY_SECRET=your_razorpay_secret
+
+STRIPE_KEY=your_stripe_key
+STRIPE_SECRET=your_stripe_secret
+
+PAYTM_MERCHANT_ID=your_paytm_merchant_id
+PAYTM_MERCHANT_KEY=your_paytm_merchant_key</code></pre>
+<h2>Final Installation Screen</h2>
+<p>If every thing is configured successfully, your e-Taxi admin panel has been installed successfully!</p>
+<h3>Access the Admin Panel</h3>
+<p>Navigate to:</p>
+<p><a href="http://your-domain.com/admin">http://your-domain.com/admin</a></p>
+<h3>Default Admin Credentials</h3>
+<p>After running the database seeder, you can login with:</p>
+<ul>
+    <li><strong>Email: </strong><a href="mailto:admin@etaxi.com">admin@etaxi.com</a>(or as configured in seeder)</li>
+    <li><strong>Password: </strong>password(or as configured in seeder)</li>
+</ul>
+<p><strong>Important: </strong>Change the default password immediately after first login!</p>
+<h2>Post-InstallationSteps</h2>
+<p><strong>Clear Cache</strong></p>
+<pre><code>php artisan config:clear
+php artisan cache:clear
+php artisan route:clear
+php artisan view:clear</code></pre>
+<p><strong>Optimize for Production</strong></p>
+<pre><code>php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan optimize</code></pre>
+<p><strong>Set Up Queue Worker</strong></p>
+<p>For background job processing, set up a queue worker:</p>
+<pre><code>php artisan queue:work</code></pre>
+<p>Or configure a supervisor/cron job to run it automatically.</p>
+<h3>Set Up Web Socket Server(Optional)</h3>
+<p>For real-time features, start the Web Socket server:</p>
+<pre><code>php artisan websocket:serve --port=6001</code></pre>
+<h2>Troubleshooting</h2>
+<h3>Common Issues</h3>
+<h5>PermissionDeniedErrors</h5>
+<ul>
+    <li>Ensure storage and bootstrap/cache folders have write permissions</li>
+    <li>Check file ownership on Linux/Mac</li>
+</ul>
+<h5>DatabaseConnectionFailed</h5>
+<ul>
+    <li>Verify database credentials in <code>.env</code></li>
+</ul>
+<ul>
+    <li>Ensure MySQL/MariaDB server is running</li>
+    <li>Check if the database exists (create it if it doesn't)</li>
+    <li>Verify the MySQL user has proper permissions</li>
+    <li>Check if the <code>pdo_mysql</code> extension is enabled in PHP</li>
+</ul>
+<h5>Composer Install Fails</h5>
+<ul>
+    <li>Check PHP version (must be 8.4+)</li>
+    <li>Verify all required PHP extensions are installed</li>
+    <li>Check internet connection for package downloads</li>
+</ul>
+<h5>NPM Install Fails</h5>
+<ul>
+    <li>Ensure Node.js is installed (version 16+ recommended)</li>
+    <li>Clear npm cache:</li>
+</ul>
+<pre><code>npm cache clean --force</code></pre>
+<h5>AdminPanelNot Loading</h5>
+<ul>
+    <li>Run:</li>
+</ul>
+<pre><code>php artisan filament:upgrade</code></pre>
+<ul>
+    <li>Clear all caches</li>
+    <li>Rebuild assets:</li>
+</ul>
+<pre><code>npm run build</code></pre>
+<h2>Next Steps</h2>
+<p>After successful installation:</p>
+<ol>
+    <li><strong>Configure Settings</strong> - Set up your platform settings in the admin panel</li>
+    <li><strong>Add Cities &amp; Zones</strong>- Configure service areas</li>
+    <li><strong>Set Up Ride Types</strong> - Configure available vehicle types</li>
+    <li><strong>Configure Fare Settings</strong> - Set up pricing for different ride types</li>
+    <li><strong>Set Up Payment Gateways</strong> - Configure payment methods</li>
+    <li><strong>Add Admin Users</strong> - Create additional admin accounts</li>
+    <li><strong>Configure API Keys</strong> - Set up Google Maps, FCM, and other services</li>
+</ol>
+<p>For detailed configuration guides, refer to other sections of this documentation.</p>
+<h1 id="general-settings">General Settings</h1>
+<p>This set tings will be used by Admin Panel. You can set your current session year here.</p>
+<p><img src="images/image1.jpg" /><img src="images/image2.jpg" /></p>
+<h1 id="msg91-setup">MSG91 Setup for OTP Provider</h1>
+<h2>Setup MSG91 for OTP</h2>
+<p>Follow these steps to configure MSG91 as your OTP provider:</p>
+<ol>
+    <li>For create DLT template id Head to this URL : <a href="https://smartping.live/entity/login">DLTTemplate id</a>
+        <ul>
+            <li>Create new account</li>
+        </ul>
+    </li>
+</ol>
+<p><img src="images/image3.png" /></p>
+<ol>
+    <li>Head to this URL: <a href="https://control.msg91.com/signin/">MSG91 URL</a>For MSG91 new account</li>
+    <li>Create a MSG91 account</li>
+</ol>
+<p><img src="images/image4.jpg" /></p>
+<p><img src="images/image5.jpg" /><img src="images/image6.jpg" /></p>
+<ol>
+    <li>Create New Template and fill all required fields.</li>
+</ol>
+<p>THIS IS SAMPLE MSG</p>
+<ul>
+    <li>##OTP## and ##signature## variables are mandatory (you can change words, but do not change variables)</li>
+</ul>
+<ol>
+    <li>Take Auth token From Auth Key</li>
+    <li>Go to templates and copy template id</li>
+    <li>Than both authkey and template_id past in .env file</li>
+</ol>
+<h1 id="flutter-java-setup">Flutter and Java JDK Setup Guide</h1>
+<ul>
+    <li>Setting up your development environment correctly ensures a smooth experience while building Flutter
+        applications. Follow these steps to install Flutter, configure Java JDK, set up your IDE, and initialize your
+        project.</li>
+</ul>
+<p><strong>1. Install Flutter</strong></p>
+<ul>
+    <li>Download the Flutter SDK from the official site:<a href="https://docs.flutter.dev/install"> Flutter SDK</a></li>
+    <li>Extract the ZIP file to a suitable location (e.g., C:\flutter on Windows or ~/flutter on macOS/Linux).</li>
+    <li>Add Flutter to your system path:</li>
+    <li>Windows: Add C:\flutter\bin to System Environment Variables.</li>
+    <li>macOS/Linux: Add export PATH="$HOME/flutter/bin:\$PATH" to ~/.zshrc or ~/.bashrc.</li>
+    <li>Run the following command to verify installation:<br /><img src="images/image7.png" /></li>
+</ul>
+<ol>
+    <strong>2. Install Java JDK<br /></strong>
+</ol>
+<ul>
+    <li>Download the latest Java Development Kit (JDK) from <a
+            href="https://www.oracle.com/java/technologies/downloads/">Oracle</a> or <a
+            href="https://openjdk.org/">OpenJDK</a>.</li>
+    <li>Install the JDK and note the installation path.</li>
+    <li>Set up environment variables:</li>
+    <li>Windows:</li>
+</ul>
+<p>Add JAVA_HOME as the JDK installation path in system variables.</p>
+<p>Add %JAVA_HOME%\bin to the Path variable.</p>
+<ul>
+    <li>macOS/Linux:</li>
+</ul>
+<p>export JAVA_HOME=$(/usr/libexec/java_home)</p>
+<p>export PATH=$JAVA_HOME/bin:$PATH</p>
+<ul>
+    <li>Verify installation:</li>
+</ul>
+<p><img src="images/image8.png" /></p>
+<ul>
+    <li>Ensure Java is installed correctly before proceeding.</li>
+</ul>
+<ol>   
+<strong>3. Install IDE </strong>
+ </ol>
+<p>To develop Flutter applications efficiently, install an appropriate IDE:</p>
+
+<h3>Android Studio (Recommended)</h3>
+<p>Download from: <a href="https://developer.android.com/studio">Android Studio</a></p>
+<p>Install Flutter &amp; Dart plugins from Preferences &gt; Plugins.</p>
+
+<h3>Visual Studio Code (VS Code) (Lightweight &amp; fast)</h3>
+<p>Download from: <a href="https://code.visualstudio.com/">VS Code</a></p>
+<p>Install the Flutter and Dart extensions from the Extensions Marketplace.</p>
+<p>Choose the IDE that best fits your workflow and install the necessary plugins.</p>
+<ol> <strong>4. Basic Flutter Project Setup</strong>   </ol>
+
+<p>Run the project on an emulator or connected device:</p>
+<p><img src="images/image9.png" /></p>
+
+<h3>Configure Android &amp; iOS</h3>
+<ul>
+    <li><strong>Android:</strong> Install Android Studio &amp; necessary SDKs.</li>
+    <li><strong>iOS (macOS only):</strong> Install Xcode &amp; set up the iOS simulator.</li>
+</ul>
+
+<h3>Final Check</h3>
+<p>Ensure Flutter, Java, and IDE are correctly installed by running:</p>
+<p><img src="images/image10.png" /></p>
+<ul>
+    <li>Resolve any missing dependencies.</li>
+    <li>Test a simple Flutter app to confirm everything works as expected.</li>
+</ul>
+
+<h2>Setup JDK in your system</h2>
+<ol>
+    <li>If your system already has Java JDK 17 installed, then you can skip this step.</li>
+    <li>Download Java JDK 17 by clicking this link: <a href="https://www.oracle.com/java/technologies/downloads/">Java JDK</a>
+    </li>
+    <li>Download Java JDK 17 for your version 32 bit or JDK download 64 bit.</li>
+    <li>Please prefer video tutorials. We recommend this playlist for setting environment variables for Java in Windows 10: <a
+            href="https://www.youtube.com/watch?v=zzfHPGyjoWw">Java Environment Setup in Windows 10</a></li>
+    <li>Please prefer video tutorials. We recommend this playlist for setting environment variables for Java in Windows 11: <a
+            href="https://www.youtube.com/watch?v=zAyIqbBAUxQ">Java Environment Setup in Windows 11</a></li>
+</ol>
+<h2>Setup Flutter SDK</h2>
+<ol>
+    <li>Download Flutter SDK version 3.41.4 (stable channel) from the official Flutter website: <a
+            href="https://docs.flutter.dev/get-started/install">Flutter SDK Downloads</a></li>
+    <li>After downloading, extract the Flutter SDK to your desired location.</li>
+    <li>Add Flutter to your system PATH:<ul>
+            <li>For Windows: Add the Flutter <code>bin</code> directory to your system's PATH variable</li>
+            <li>For macOS/Linux: Add <code>export PATH="$PATH:[PATH_TO_FLUTTER_SDK]/bin"</code> to your shell's rc file</li>
+        </ul>
+    </li>
+    <li>Run the following command to verify the installation:</li>
+</ol>
+<p>flutter--version</p>
+<p><br /><strong>How to change package name</strong></p>
+<ol>
+    <li>Unzip the downloadedcode.Afterunzippingyouwillhavee-Taxi-FlutterCodezip folder. Unzip that folder and open it in
+        Android Studio or Visual Studio Code.</li>
+    <li>Open ide terminal go to your project path and execute command</li>
+
+<pre><code>flutter pub get</code></pre>
+
+    <li>If you are running this app for ios then run these following commands in terminal.</li>
+
+<pre><code>cd ios
+pod install
+cd ..</code></pre>
+
+    <li>Change package name of android app Execute this command in your terminal</li>
+
+<pre><code>flutter pub run change_app_package_name:main your_new_package_name</code></pre>
+<p><strong>Important Note: </strong>Replaceyour_new_package_namewith your desired package name
+    (e.g.,com.yourcompany.appname). The package name should follow the reverse domain name notation.</p>
+<p><img src="images/image11.jpg" /></p>
+
+    <li>Change package name of ios app Open ios folder of this project in xcode. Go Select
+        Runner-&gt;Targets-&gt;General-&gt;IdentityandenternewpackagenameinBuildIdentifier.</li>
+
+<p><img src="images/image12.jpg" /></p>
+
+    <li>Update package name in <code>settings.dart</code></li>
+</ol>
+<ul>
+    <li>Navigate to <code>lib/settings.dart</code></li>
+    <li>Find the <code>packageName</code> variable</li>
+    <li>Update it with your new package name</li>
+</ul>
+<h1 id="change-app-version">How to change app version</h1>
+<ol>
+    <li>Go to pubspec.yaml</li>
+    <li>EX. Update version:A.B.C+X in pubspec.yaml.</li>
+    <li>For Android:</li>
+
+<p>A.B.C represents the versionName such as 1.0.0.</p>
+<p>X (the number after the +) represents the versionCode such as 1, 2, 3, etc.</p>
+
+    <li><strong>Donot forget</strong>to execute flutter packages get, flutter build or flutter run after this step</li>
+
+<p><img src="images/image13.jpg" /></p>
+
+    <li>For iOS</li>
+
+<p>A.B.CrepresentstheCFBundleShortVersionStringsuchas1.0.0.</p>
+<p>X(thenumberafterthe+)representstheCFBundleVersionsuchas1,2,3,etc.</p>
+
+    <li><strong>Donot forget</strong>to execute flutter packages get, flutter build or flutter run after this step</li>
+
+<p><img src="images/image14.jpg" /></p>
+
+    <li>Additional iOS Build Settings:<ul>
+            <li>Open your iOS project in Xcode</li>
+            <li>Go to Runner -&gt; Build Settings</li>
+            <li>Searchfor "FLUTTER_BUILD_NAME" and "FLUTTER_BUILD_NUMBER"</li>
+            <li>Update these values to match your desired version</li>
+        </ul>
+    </li>
+
+<p><img src="images/image15.jpg" /></p>
+<h1 id="firebase-integration">Integrate with Firebase</h1>
+<p><strong>Firebase Setup</strong></p>
+<p>How to Set Up Firebase in Your Flutter App</p>
+<p><strong>Caution :</strong></p>
+<p><strong>You must use the same Firebase project for the app, web, and panels to ensure seamless integration.</strong>
+</p>
+<p><strong>Step 1: Install Firebase CLI</strong></p>
+<p>Before creating a Firebase app from Flutter, you must install Firebase CLI.</p>
+<p>Follow the official guide to install Firebase CLI:</p>
+<p><a href="https://firebase.google.com/docs/cli">Firebase CLI Installation Guide</a><br /></p>
+<p><strong>Step 2: Create a Firebase Project</strong></p>
+<p>Open Firebase Console and click Create a Project.</p>
+<p><img alt="firebase" src="images/image16.png" /></p>
+<p>Enter your project name and press Continue.</p>
+<p><img alt="firebase" src="images/image17.png" /></p>
+<p>Press Continue on the next screen.</p>
+<p><img alt="firebase" src="images/image18.png" /></p>
+<p>Click Create Project and wait for the setup to complete.</p>
+<p>Once done, press Continue.</p>
+<p><strong>Firebase Authentication</strong></p>
+<p>This document provides step-by-step instructions to enable Firebase Authentication in your Flutter app.</p>
+<p><strong>Enable Firebase Authentication</strong></p>
+<ol>
+    <li>Open Firebase Console</li>
+
+<ul>
+    <li>Go to <a href="https://console.firebase.google.com/">Firebase Console</a></li>
+    <li>Select your project</li>
+</ul>
+
+    <li>Enable Authentication Methods</li>
+
+<ul>
+    <li>Go to Authentication &gt; Sign-in method</li>
+    <li>Click Add New Provider</li>
+    <li>Enable the required sign-in methods (e.g., Apple, Phone, Google)</li>
+</ul>
+<p><img alt="firebase" src="images/image19.png" /></p>
+<p><strong>Note:</strong></p>
+<p>To enable mobile authentication, please upgrade your Firebase plan from Spark to Blaze.</p>
+
+    <li>Enable SMS Authentication for specific regions</li>
+</ol>
+<ul>
+    <li>Go to Authentication &gt; Settings</li>
+    <li>Go to SMS region policy in SMS section</li>
+    <li>Click on allow</li>
+    <li>Add the regions where you want to enable SMS authentication for OTP log-in. <img alt="firebase"
+            src="images/image20.png" /></li>
+</ul>
+<p><strong>Step 3: Create a Firebase App for Flutter</strong></p>
+<p> Select Flutter as the app type (refer to the image below).</p>
+<p><img alt="firebase" src="images/image21.png" /></p>
+<p>Press Next to continue.</p>
+<p><img alt="firebase" src="images/image22.png" /></p>
+<p><strong>Step 4: Log in to Firebase via Terminal</strong></p>
+<p>1 Open CLI Terminal (e.g., Visual Studio Code, Android Studio).</p>
+<p>2 Run the following command to log in (if you are already logged in, then you can move to the step 5):</p>
+<p><img src="images/image23.png" /></p>
+<p><img alt="fierbase" src="images/image24.png" /></p>
+<p>3 A browser window will open—log in to your Firebase account.</p>
+<p>4 When prompted, allow Firebase to collect CLI usage data by entering YES and pressing Enter.</p>
+<p><strong>Step 5: Run Firebase Initialization Commands</strong></p>
+<p>1 In CLI Terminal (e.g., Visual Studio Code, Android Studio), run the first Firebase setup command (as per the
+    provided image).</p>
+<p><img alt="firebase" src="images/image25.png" /></p>
+<p>2 Run the second Firebase setup command in the terminal.</p>
+<p><img alt="firebase" src="images/image26.png" /></p>
+<p>3 When the terminal asks for confirmation, press Enter.</p>
+<p><img alt="firebase" src="images/image27.png" /></p>
+<p>4 If prompted again, press Y to confirm.</p>
+<p><img alt="firebase" src="images/image28.png" /></p>
+<strong>Step 6: Finalizing Firebase Setup</strong>
+<p>1 Press Next to continue.</p>
+<p><img alt="firebase" src="images/image29.png" /></p>
+<p>2 Click Continue to Console.</p>
+<p><img alt="firebase" src="images/image30.png" /></p>
+<p>The guide covers:</p>
+<ul>
+    <li>Firebase project creation</li>
+    <li>Android app integration</li>
+    <li>iOS app integration</li>
+    <li>Configuration files setup</li>
+    <li>iOS notification settings</li>
+    <li>Additional Firebase features and settings<br /></li>
+</ul>
+<h1 id="firebase-phone-auth-otp">How to Enable Firebase Phone Authentication (OTP)</h1>
+<ol>
+    <li>Open your firebase console.</li>
+    <li>Go to Authentication and open Sign-in method.</li>
+    <li>Enable Phone Sign-in method and save.<img src="images/image31.png" /></li>
+    <li>Add SHA1 &amp; SHA256 Keys in Firebase</li>
+</ol>
+<p><strong>For Android</strong></p>
+<p>For Android, you need to add a total of three pairs of SHA-1 and SHA-256 keys to the Firebase CLI by following the
+    steps below.</p>
+<p><strong>For Debug Build</strong></p>
+<p>1 Open your project code in CLI Terminal (e.g., Visual Studio Code, Android Studio)</p>
+<p>2 Run the following command in your project's root folder:</p>
+<p>For Mac/Linux</p>
+<p><img src="images/image32.png" /></p>
+<p>For Windows</p>
+<p><strong><img src="images/image33.png" /></strong></p>
+<p>3 Copy the SHA1 and SHA256 keys from the output</p>
+<p><img alt="firebase" src="images/image34.png" /></p>
+<p>4 Open Firebase Console</p>
+<p>5 Go to Project Settings &gt; General &gt; Android App</p>
+<p>6 Add the copied SHA1 and SHA256 keys</p>
+<p><img alt="sirebase" src="images/image35.png" /></p>
+<p><strong>For Release Build</strong></p>
+<p><strong>Step 1: Generate Keystore File</strong></p>
+<p>Run the following command in your terminal:</p>
+<ul>
+    <li>For Mac/Linux:</li>
+</ul>
+<p>keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias release</p>
+<ul>
+    <li>For Windows (same command in Command Prompt or PowerShell if <code>keytool</code> is on your PATH, usually via the JDK <code>bin</code> folder):</li>
+</ul>
+<p>keytool -genkey -v -keystore release-key.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias release</p>
+<p><strong>During execution:</strong></p>
+<p>• Enter password</p>
+<p>• Enter key password</p>
+<p>• Provide name, organization</p>
+<p>This will generate:</p>
+<p><strong><img src="images/image36.png" /></strong></p>
+<p>Place this file inside:</p>
+<p><img src="images/image37.png" /></p>
+<p><strong>Step 2: Create key.properties File</strong></p>
+<p>Create a file:</p>
+<p><strong><img src="images/image38.png" /></strong></p>
+<p>Add the following content:</p>
+<p><strong><img src="images/image39.png" /></strong></p>
+<p>Create the file at <code>android/key.properties</code> (same level as the <code>app</code> folder, not inside <code>app</code>). Example:</p>
+<pre><code>storePassword=your_keystore_password
+keyPassword=your_key_password
+keyAlias=release
+storeFile=release-key.jks</code></pre>
+<ul>
+    <li><code>storePassword</code> — password for the keystore file.</li>
+    <li><code>keyPassword</code> — password for the release key pair (often the same as <code>storePassword</code>).</li>
+    <li><code>keyAlias</code> — must match the <code>-alias</code> you used with <code>keytool</code> (example: <code>release</code>).</li>
+    <li><code>storeFile</code> — filename of the keystore; place the <code>.jks</code> file in <code>android/app/</code> so this path is resolved from <code>android/app/build.gradle</code>.</li>
+</ul>
+<p><strong>Important:</strong></p>
+<p>1. Replace values with your actual passwords</p>
+<p>2. Do NOT commit <code>key.properties</code> or your <code>.jks</code> file to Git — add them to <code>.gitignore</code>.</p>
+<p><strong>Step 3: Configure build.gradle</strong></p>
+<p><strong>Open:</strong></p>
+<p><strong><img src="images/image40.png" /></strong></p>
+<p>Add this at the top:</p>
+<p><img src="images/image41.png" /></p>
+<p>Update signingConfigs:</p>
+<p><img src="images/image42.png" /></p>
+<p>Step 4: Build Release APK / AAB</p>
+<p>Run:</p>
+<p><img src="images/image43.png" /></p>
+<p>OR (Recommended for Play Store):</p>
+<p><img src="images/image44.png" /></p>
+<p><strong>Important Notes:</strong></p>
+<p>1. Never share your .jks file</p>
+<p>2. Keep backup of keystore safely</p>
+<p>3. Losing keystore = Cannot update app on Play Store</p>
+<p>- You need to add the release SHA keys to Firebase</p>
+<p>- Get the release SHA keys by running the following command:</p>
+<p><img src="images/image45.png" /></p>
+<p>- Enter the keystore password when prompted.</p>
+<p>- Copy and paste the SHA keys into Firebase Console.</p>
+<p><img alt="firebase" src="images/image46.png" /></p>
+<p><strong>Note:</strong></p>
+<p>Please do not forget to add the following keys to the Firebase Console. Without these, authentication will not be
+    allowed for your app when it's in production.</p>
+<p><strong>For App Signing</strong></p>
+<p>After Create the app on the Google Play Console, Go to View app-&gt;</p>
+<p>Go to Test and release &gt; Setup &gt; App Signing</p>
+<p>Copy the SHA1 and SHA256 keys from App signing key certificate and paste into Firebase Console.</p>
+<p><img alt="firebase" src="images/image47.png" /><strong>For iOS Authentication Setup</strong></p>
+<p>1 Open Xcode &gt; Open Your Project's ios folder</p>
+<p>2 Go to Signing &amp; Capabilities tab</p>
+<p>3 Add Sign In With Apple capability</p>
+<p>4 Select a Team in the Code Signing section</p>
+<p><img alt="firebase" src="images/image48.png" /></p>
+<ul>
+    <li><strong>Configure URL Schemes for Firebase Authentication</strong></li>
+</ul>
+<p>1 Select the Info tab under your project</p>
+<p>2 Expand URL Types</p>
+<p>3 Click + and add a new URL scheme</p>
+<p>4 Find REVERSED_CLIENT_ID inside GoogleService-Info.plist</p>
+<p>5 Copy and paste it into the URL Schemes field</p>
+<p><img alt="firebase" src="images/image49.png" /></p>
+<p>6 Go to the Firebase Console &gt; Project Settings &gt; Apple apps</p>
+<p>7 Copy Encoded App ID</p>
+<p><img alt="firebase" src="images/image50.png" /></p>
+<p>8 Click + and add a new URL scheme (in Xcode)</p>
+<p>9 Paste the Encoded App ID into the URL Schemes field</p>
+<p><img alt="firebase" src="images/image51.png" /></p>
+<p>Firebase Authentication done</p>
+<p><strong><br />Authenticate with Firebase</strong></p>
+<h1 id="auth-email-password">Using Email/Password Sign- In</h1>
+<ol>
+    <li>Open your firebase console.</li>
+    <li>Go to Sign-in method in Authentication.</li>
+    <li>GotoEmail/Password.EnabletheSaveit.</li>
+</ol>
+<p><img src="images/image52.jpg" /></p>
+<h1 id="auth-google-signin">Using Google Sign-In</h1>
+<ol>
+    <li>Open your firebase console.</li>
+    <li>Go to Sign-in method in Authentication.</li>
+    <li><img src="images/image53.jpg" />Go to the Google. Enable the Save it.<br /><br /></li>
+</ol>
+<p><strong>Important:</strong>Don't forget to add SHA1 and SHA256 keys in Firebase. This step is crucial for enabling
+    Google Sign-In in your Android app.</p>
+<h1 id="auth-apple-signin"><br />Using Apple Sign-In</h1>
+<ol>
+    <li>Open your firebase console.</li>
+    <li>Go to Sign-in method in Authentication.</li>
+    <li>Go to the Apple and enable apple sign in.</li>
+</ol>
+<p><img src="images/image54.jpg" /></p>
+<p><br />4. InXcode, select the Signing &amp; Capabilities tab, and add "Sign In With Apple" as a new Capability then
+    select a team on the Code Signing section.</p>
+<p><img src="images/image55.jpg" /></p>
+<ol>
+    <li>This will generate and configure an App ID in the "Certificates, Identifiers &amp; Profiles" section of the
+        Apple Developer portal.</li>
+</ol>
+<h1 id="notification-setup"><br />How to set Notification</h1>
+<p>For detailed information about Firebase Cloud Messaging (FCM) setup and configuration, please check below steps.</p>
+<ol>
+    <li>Go to your firebase project in project settings-&gt;general.Copy your project id from there as below image.</li>
+
+<p><img src="images/image56.jpg" /></p>
+
+    <li>Go to project settings-&gt;service accounts. For download service json file click on Generate new private key
+        button as below image.</li>
+
+<p><img src="images/image57.jpg" /></p>
+
+    <li>Now add your project id and downloaded service json file in .env file</li>
+</ol>
+<p><img src="images/image58.jpg" /></p>
+<p><strong>Android :</strong> All necessary dependencies, service classes, and configurations are already included in
+    the project, so no additional coding is required. Simply download the google-services.json file and place it in your
+    Flutter project at folder android/app/ (replace the existing file if needed)</p>
+<p><strong>iOS :</strong> Follow these steps:</p>
+<ol>
+    <li>Open your ios folder from IDE (VS code or Android Studio) OR Runner.xcworkspace File from Finder in Xcode and
+        select your app's target.</li>
+    <li>Enable Push Notifications under the Capabilities tab.</li>
+    <li>Enable Remote Notifications and Background Fetch under Background Modes.</li>
+
+<p><img alt="notifications" src="images/image59.png" /></p>
+
+    <li>Replace the existing GoogleService-Info.plist with the latest one after following guide below, or add it to your
+        Flutter project at 📂 ios/Runner/</li>
+</ol>
+<p>An Apple Developer Account is required to generate Apple Push Notifications for your project.</p>
+<p>APNs supports two connection methods: Token-based (.p8) and Certificate-based (.p12). You can use one based on your
+    requirements.</p>
+<p><strong>Token-based (.p8) [Preferred] :</strong></p>
+<p>i) Log in to the Apple Developer Portal</p>
+<p>ii) Enable Push Notifications:</p>
+<ul>
+    <li>Navigate to Certificates, Identifiers &amp; Profiles &gt; Identifiers.</li>
+    <li>Select your App ID and enable Push Notifications under Capabilities.</li>
+</ul>
+<p><img alt="notifications" src="images/image60.png" /></p>
+<p>iii) Create a Universal APNs Key (Recommended):</p>
+<ul>
+    <li>In the Developer Portal, go to Certificates, Identifiers &amp; Profiles &gt; Keys.</li>
+    <li>Click the add button (+) to create a new key.</li>
+    <li>Enable Apple Push Notifications service (APNs) and click Continue.</li>
+    <li>Name the key, register it, and download the .p8 file. Save this file securely, as it can only be downloaded
+        once.</li>
+    <li>Key ID (found in Apple Developer Portal under "Keys")</li>
+    <li>Team ID (found under Apple Developer account settings)</li>
+</ul>
+<p><img alt="notifications" src="images/image61.png" /></p>
+<p><img alt="notifications" src="images/image62.png" /></p>
+<p>iv) Configure Firebase:</p>
+<ul>
+    <li>In the Firebase Console, navigate to your project settings.</li>
+    <li>Under the Cloud Messaging tab &gt; Apple app configuration section, select your iOS App &amp; upload the .p8
+        file and enter the Key ID and Team ID in APNs Authentication Key.</li>
+</ul>
+<p><img alt="notifications" src="images/image63.png" /></p>
+<p>By following these steps, you'll successfully set up Push Notifications for your iOS app.</p>
+<p><strong>Certificate-based (.p12) :</strong></p>
+<p>i) Log in to the Apple Developer Portal</p>
+<p>ii) Go to Certificates, IDs &amp; Profiles &gt; Identifiers and select your App ID.</p>
+<ul>
+    <li>Enable Push Notifications under Capabilities and save.</li>
+</ul>
+<p>iii) Create an APNs Certificate:</p>
+<ul>
+    <li>Follow Apple's guide to create a Certificate Signing Request (CSR).</li>
+    <li>In the Developer Portal, go to Push Notifications &gt; Configure and create a Development or Production SSL
+        Certificate.</li>
+    <li>Upload the CSR, generate the certificate, and download it &gt; Export to .p12:</li>
+    <li>Open the .cer file in Keychain Access.</li>
+    <li>Go to File &gt; Export Items, select .p12 format, and save it securely.</li>
+</ul>
+<p>iv) Provisioning Profile:</p>
+<ul>
+    <li>Navigate to Provisioning Profiles, select the profile, edit if needed, and download it.</li>
+    <li>Double-click to install it in Xcode.</li>
+</ul>
+<p>v) Upload to Firebase:</p>
+<ul>
+    <li>Use the .p12 files in Firebase Console under Cloud Messaging tab &gt; Apple app configuration section, select
+        your iOS App &amp; upload Certificates in APNs Certificates Option.</li>
+</ul>
+<p><img alt="notifications" src="images/image64.png" /></p>
+<p><img alt="notifications" src="images/image65.png" /></p>
+<p>Now, your app is set up to receive push notifications!</p>
+<p><strong>Important: </strong>Don't forget to add SHA1 and SHA256 key sin Firebase This step is crucial for enabling
+    notifications in your Android app.</p>
+<h2>How to Add Map API Key for Address</h2>
+
+<h2>Enable Firebase Billing</h2>
+<h3>Overview</h3>
+<p>Firebase provides a range of services, some of which require billing to be enabled, especially OTP login, Google
+    Maps, and Places API. Follow these steps to ensure proper billing setup.</p>
+
+<h3>Upgrade from the Firebase Spark Plan to the Blaze Plan</h3>
+<p><img src="images/image66.png" /></p>
+<ol>
+    <li>Log in to the Firebase Console.</li>
+    <li>Open your project in the Firebase Console.</li>
+    <li>In the bottom left, you will see that your project is listed on the Spark plan. Click the upgrade button.</li>
+    <li>Click the upgrade button.</li>
+
+
+<p><img src="images/image67.png" /></p>
+
+    <li>Select the Blaze plan.</li>
+
+
+<p><img src="images/image68.png" /></p>
+
+    <li>Select a billing account. Then click Continue and Purchase. You are now on the Blaze plan.</li>
+
+
+<p><img src="images/image69.png" /></p>
+
+    <li>Select your country instead of India.</li>
+
+
+<p><img src="images/image70.png" /></p>
+
+    <li>Select your existing payment profile, or click “Create New Payment Profile” if you don't have one.</li>
+
+
+<p><img src="images/image71.png" /></p>
+
+    <li>Add details of the payment account.</li>
+
+
+<p><img src="images/image72.png" /></p>
+
+    <li>Select your existing payment method, or click “Add Payment Method” if you don't have one.</li>
+
+
+<p><img src="images/image73.png" /></p>
+
+    <li>Select your payment method.</li>
+
+
+<p><img src="images/image74.png" /></p>
+
+<h3>Setting Up Billing on Map and Place API Keys</h3>
+<h4>1) Set Up Billing</h4>
+<p><img src="images/image75.png" /></p>
+<ul>
+    <li>Go to the Firebase Console.</li>
+    <li>Select your project.</li>
+    <li>In the left-hand menu, click on Project Settings.</li>
+    <li>Under the Billing section, click Go to Billing Account.</li>
+    <li>If you don't have a billing account, click Create Billing Account and follow the prompts to add your payment
+        method.</li>
+    <li>Link the billing account to your project.</li>
+</ul>
+<p><strong>2 Enable Required APIs</strong></p>
+<ul>
+    <li>In the Firebase Console, go to Project Settings &gt; Cloud Messaging &gt; Manage Service Accounts.</li>
+    <li>Click on Google Cloud Console, then select your project.</li>
+    <li>In the Cloud Console, navigate to APIs &amp; Services &gt; Library.</li>
+    <li>Enable the following APIs:<ul>
+            <li>Maps SDK for Android to display maps on Android devices</li>
+        </ul>
+    </li>
+</ul>
+<p><img src="images/image76.png" /></p>
+<ul>
+    <li>Maps SDK for iOS to display maps on iOS devices</li>
+</ul>
+<p><img src="images/image77.png" /></p>
+<ul>
+    <li>Geocoding API for converting addresses into coordinates (optional)</li>
+</ul>
+<p><img src="images/image78.png" /></p>
+<ul>
+    <li>Places API for location search and autocomplete</li>
+</ul>
+<p><img src="images/image79.png" /></p>
+<ul>
+    <li>Routes API for calculating distance between locations</li>
+</ul>
+<p><img src="images/image80.png" /></p>
+<ul>
+    <li>Maps JavaScript API for displaying maps</li>
+</ul>
+<p><img src="images/image81.png" /></p>
+<p><strong>Set Up API Keys</strong></p>
+<p>⚠<strong>NOTE: </strong>If you are using free map API, location data maynot be accurate or</p>
+<p>complete. For accurate location data, it is <strong>strongly recommended </strong>to use place API key.</p>
+<ol>
+    <li>Go to an .env file:</li>
+    <li>For enabling billing and getting place API key. </li>
+    <li>Copy place API key from Google Cloud Console and paste it into .env file as shown below:</li>
+
+<p><img src="images/image82.jpg" /></p>
+
+    <li>Go to Google Cloud Platform. <a href="https://cloud.google.com/">Click here</a></li>
+    <li>Click on console.</li>
+
+<p><img src="images/image83.jpg" /></p>
+
+    <li>select your Firebase Project</li>
+
+<p><img src="images/image84.jpg" /></p>
+
+    <li>Search for APIs, which are shown in below image.</li>
+
+<p><img src="images/image85.png" /></p>
+
+    <li>Click on Enable to, enable that APIs</li>
+    <li>Do above steps for the following APIs (enable each API one by one by searching):<ul>
+            <li>Maps SDK for Android</li>
+            <li>Maps SDK for iOS</li>
+            <li>Geocoding API</li>
+            <li>Geolocation API</li>
+        </ul>
+    </li>
+    <li>Goto Credential Tab. You will find your Android and iOS API keys.</li>
+    <li>You have to setup those above API keys for both Platform.</li>
+
+<h4>Android Setup</h4>
+<ul>
+    <li>Next, open <code>android/app/src/main/AndroidManifest.xml</code> and paste the Google Maps meta-data tag into your
+        <code>&lt;application&gt;</code> tag before the <code>&lt;activity&gt;</code> tag, replacing
+        <code>YOUR_API_KEY_HERE</code> with your API key.</li>
+</ul>
+<pre><code>&lt;meta-data android:name="com.google.android.geo.API_KEY"
+           android:value="YOUR_API_KEY_HERE" /&gt;</code></pre>
+<p><strong>Note</strong>:For the value field, please paste in your API Key(make sure it is restricted for security) from
+    the Google Maps API registration process.</p>
+<h4>iOS Setup</h4>
+<ul>
+    <li>Next, open <code>ios/Runner/AppDelegate.swift</code> and paste the following code as shown in the image.</li>
+</ul>
+<pre><code>GMSServices.provideAPIKey("YOUR_API_KEY_HERE")</code></pre>
+<p><strong>Note</strong>: Again, for the value field please paste in your API Key(make sure it is restricted for
+    security) from the registration process.</p>
+<p><strong>IMPORTANT: Secure Your Google Maps API Key</strong></p>
+<p>For security reasons, it is strongly recommended to restrict your Google Maps API key in the</p>
+<p>Google Cloud Console.</p>
+<p>If you do not restrict your API key, it may be exposed and misused by others, which can lead</p>
+<p>to unexpected charges on your billing account.</p>
+<p>Please follow the guidelines below:</p>
+<ul>
+    <li>For Android:</li>
+</ul>
+<p>Restrict the API key by adding your app's package name and SHA-1 certificate fingerprint in the Google Cloud Console.
+</p>
+<ul>
+    <li>For iOS:</li>
+</ul>
+<p>Restrict the API key by adding your app's Bundle Identifier in the Google Cloud Console.</p>
+<p>Additional Recommendation:</p>
+<p>Also restrict the API key to only the required APIs such as:</p>
+<p>• Maps SDK for Android</p>
+<p>• Maps SDK for iOS</p>
+<p>• Places API</p>
+<p>• Geocoding API</p>
+<p>This ensures that your API key is secure and only usable within your application.</p>
+<h1 id="integrate-admin-panel">Integrate with Admin Panel</h1>
+<p>Go to lib/uils/api_constant.dart and replace the hostUrl with your admin panel URL. Make</p>
+<p>sure to include <code>https://</code> in the URL.</p>
+<p><img src="images/image86.jpg" /></p>
+<p><strong>Important:</strong> The admin panel URL must start with <code>https://</code> for security reasons. Do not use
+    <code>http://</code> as it is not secure.</p>
+<h1 id="change-app-logo">Change App Logo</h1>
+<p>For a comprehensive guide on customizing your app's appearance, including detailed steps for changing the app logo
+    and other branding elements.</p>
+<h2>Add Logo Manually</h2>
+<p>For Android, open android&gt;app&gt;src&gt;main&gt;res and add here your logo according to device screen size</p>
+<p><img src="images/image87.jpg" /></p>
+<p>For IOS open ios&gt;Runner&gt;Assets.xcassets&gt;AppIcon.appicon set here and add your logo according to different
+    size.</p>
+<p><img src="images/image88.png" /></p>
+<h1 id="change-app-name">Change App Name</h1>
+<p>For Android, go to <code>android/app/src/main/AndroidManifest.xml</code> and change the app name as shown in the image. Replace the
+    selected e-Taxi text with your school name</p>
+<p><img src="images/image89.jpg" /></p>
+<p>For IOS open this project in xcode and enter your app name in display name field as shown in image.</p>
+<p><img src="images/image90.jpg" /></p>
+<p>Change app name in lib -&gt; utils -&gt;constant.dart file as shown in image.</p>
+<p><img src="images/image91.jpg" /></p>
+<h1 id="change-splash"><br />How to Change Splash Screen Image in App</h1>
+<p>Go to assets folder-&gt;image-&gt;splace.png You can change your image to exist image with same name.<br /><img
+        src="images/image92.jpg" /></p>
+<h1 id="change-images">How to Change Images in App</h1>
+<p>Go to assets folder. You can change your image to exist image with same name.</p>
+<p><img src="images/image93.png" /></p>
+<h1 id="default-country-code">How to Change Default Country Code in App</h1>
+<p>Go to lib -&gt; utils -&gt;constants.dart file. Here you can add your default country code.</p>
+<p><img src="images/image94.jpg" /></p>
+<h1 id="run-app">Run This App</h1>
+<p>Open your terminal, navigate to your project path and execute the following command to run this app.</p>
+<pre><code>flutter run</code></pre>
+<p>Go to README.md file to check all the commonly used commands to fix issues that you may encounter while running the
+    app. You'll also be able to run the shell script directly if you're using Android Studio.</p>
+<p><img src="images/image95.jpg" /></p>
+<h1 id="change-theme">Change App Theme</h1>
+<p>Go to lib/utils/app_colors.dart and set your theme colors.</p>
+<p><img src="images/image96.jpg" /></p>
+<h1 id="change-font">Change Font in App</h1>
+<ol>
+    <li>Go to assets/fonts/ and add .tff files of fonts.</li>
+
+<p><img src="images/image97.png" /></p>
+
+    <li>Go to pubspecs.yaml and add your font as shown in image.</li>
+
+<p><img src="images/image98.jpg" /></p>
+
+    <li>Goto lib-&gt;utils-&gt;constants.dart file and change font Family with your font name as shown in image.</li>
+</ol>
+<p><img src="images/image99.jpg" /></p>
+<h1 id="add-languages">Add Languages</h1>
+<ol>
+    <li>Go to lib/core/localization/language Add the new your language dart file.</li>
+
+<p><img src="images/image100.jpg" /><img src="images/image101.jpg" /></p>
+<p><img src="images/image102.jpg" /></p>
+
+    <li>Go to lib/feature/account/pages/language_screen.dart</li>
+
+<p><img src="images/image103.jpg" /></p>
+<h1 id="default-language">Change Default Language</h1>
+<p>Go to lib/main.dart</p>
+<p><img src="images/image104.jpg" /></p>
+<h1 id="generate-release"><br />Generate Release Version</h1>
+<h2>Android Release Configuration</h2>
+<p>
+    Use a <code>key.properties</code> file as the primary release signing setup (recommended). This keeps passwords out of
+    <code>build.gradle</code>.
+</p>
+<h3>1. Generate the keystore</h3>
+<p>
+    From a terminal, run <code>keytool</code> (included with the JDK). Put the generated <code>.jks</code> file in
+    <code>android/app/</code> (see the Firebase &quot;For Release Build&quot; section above for the full <code>keytool</code> command and screenshots).
+</p>
+<h3>2. Create <code>android/key.properties</code></h3>
+<p>At <code>android/key.properties</code>, define all required fields, for example:</p>
+<pre><code>storePassword=your_keystore_password
+keyPassword=your_key_password
+keyAlias=release
+storeFile=release-key.jks</code></pre>
+<p>
+    <code>storeFile</code> is the keystore filename inside <code>android/app/</code>. The alias must match the one you used
+    when creating the keystore.
+</p>
+<h3>3. Reference it from <code>android/app/build.gradle</code></h3>
+<p>
+    At the <strong>top</strong> of <code>android/app/build.gradle</code> (before the <code>android {</code> block), load the properties:
+</p>
+<pre><code>def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}</code></pre>
+<p>
+    Inside your existing <code>android { ... }</code> block in the same file, add or update <code>signingConfigs</code> and
+    point the <code>release</code> build type at it (merge with any options you already have, such as <code>debug</code>):
+</p>
+<pre><code>    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias keystoreProperties["keyAlias"]
+                keyPassword keystoreProperties["keyPassword"]
+                storeFile file(keystoreProperties["storeFile"])
+                storePassword keystoreProperties["storePassword"]
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+        }
+    }</code></pre>
+<p><img src="images/image105.jpg" /></p>
+<h2>Important Notes</h2>
+<ul>
+    <li>Never commit <code>key.properties</code>, your keystore (<code>.jks</code> / <code>.keystore</code>), or passwords to version control</li>
+    <li>Store your keystore file securely and keep an offline backup</li>
+    <li>If you lose the keystore, you typically cannot update the same app listing on the Play Store</li>
+    <li>The keystore file should live under <code>android/app/</code> when using <code>storeFile=your-file.jks</code> as shown above</li>
+</ul>
+<h2>Generating Release APK</h2>
+<ol>
+    <li>Open terminal in your project root directory</li>
+    <li>Run the following command:</li>
+
+<pre><code>flutter build apk --release</code></pre>
+
+    <li>The release APK will be generated at:</li>
+</ol>
+<p><code>build/app/outputs/flutter-apk/app-release.apk</code></p>
+<h2><br />iOS Release Configuration<br /></h2>
+<ol>
+    <li>Open Xcode</li>
+    <li>Select your target</li>
+    <li>Go to Signing &amp;Capabilities</li>
+    <li>Ensure you have:<ul>
+            <li>Validprovisioningprofile</li>
+            <li>Validdistributioncertificate</li>
+            <li>Correct team selected</li>
+            <li>Correct bundle identifier</li>
+        </ul>
+    </li>
+</ol>
+<h2>Generating iOS Release</h2>
+<ol>
+    <li>Open terminal in your project root directory</li>
+    <li>Run the following command:</li>
+
+<pre><code>flutter build ios --release</code></pre>
+
+    <li>Open the generated Xcode project:</li>
+
+<pre><code>open ios/Runner.xcworkspace</code></pre>
+
+    <li>In Xcode:<ul>
+            <li>Select "Any iOS Device" as the build target</li>
+            <li>Go to Product &gt;Archive</li>
+            <li>FollowthestepstouploadtoAppStoreConnect</li>
+        </ul>
+    </li>
+</ol>
+<h2>Troubleshooting</h2>
+<p>Common issues and solutions:</p>
+<h5>Android signing issues:</h5>
+<ul>
+    <li>Verify key store file exists in correct location</li>
+    <li>Check keystore passwords are correct. Ensure <code>signingConfig</code> is set to <code>release</code>.</li>
+    <li>Verify certificates are valid in Apple Developer account</li>
+    <li>Check provisioning profiles are up to date</li>
+    <li>Ensure bundle identifier matches your app's configuration<br /></li>
+</ul>
+<h1 id="app-deployment">App Deployment</h1>
+<p>This guide provides an over view of deploying your app to different platforms. For detailed step-by-step
+    instructions, please refer to our comprehensive deployment guide.</p>
+<h2>Platform-Specific Deployment</h2>
+<h3>Google Play Store Deployment</h3>
+<p>To deploy your app to the Google Play Store, you'll need to:</p>
+<ol>
+    <li>Create a Google Play Developer account</li>
+    <li>Prepare your app for release</li>
+    <li>Create a new app listing</li>
+    <li>Upload your release APK or App Bundle</li>
+    <li>Complete the store listing</li>
+    <li>Submit for review</li>
+</ol>
+
+<h3>App Store Deployment</h3>
+<p>To deploy your app to the Apple App Store, you'll need to:</p>
+<ol>
+    <li>Have an Apple Developer account</li>
+    <li>Prepare your app for release</li>
+    <li>Create a new app in App Store Connect</li>
+    <li>Upload your build</li>
+    <li>Complete the app information</li>
+    <li>Submit for review</li>
+</ol>
+<h2><br />Important Notes</h2>
+<ul>
+    <li>Ensure your app meets all platform-specific requirements before submission</li>
+    <li>Keep your signing keys and certificates secure</li>
+    <li>Test your release build thoroughly before submission</li>
+    <li>Be prepared for the review process, which can take several days</li>
+    <li>Have all required assets ready (screenshots, descriptions, privacy policy, etc.)</li>
+</ul>
+<h2>Common Requirements</h2>
+<p>Both platforms require:</p>
+<ul>
+    <li>Privacy Policy</li>
+    <li>App Icon in various sizes</li>
+    <li>Screenshots</li>
+    <li>App Description</li>
+    <li>Keywords</li>
+    <li>Support URL</li>
+    <li>Marketing materials</li>
+</ul>
+<h2>Troubleshooting</h2>
+<p>If you encounter issues during deployment:</p>
+<ol>
+    <li>Check platform-specific guidelines</li>
+    <li>Verify all required assets are provided</li>
+    <li>Ensure your app meets all technical requirements</li>
+    <li>Review there section reasons carefully if your app is rejected</li>
+</ol>
+<h1 id="change-log">Change Log</h1>
+<p>Welcome to the eTaxi Change Log! This section documents all the important changes, updates, and improvements made to
+    the eTaxi platform.</p>
+<h2><br />Version Compatibility Table</h2>
+<table>
+    <tr>
+        <td>
+            <p><strong>Product Version</strong></p>
+        </td>
+        <td>
+            <p><strong>Flutter Version</strong></p>
+        </td>
+        <td>
+            <p><strong>Kotlin Version</strong></p>
+        </td>
+        <td>
+            <p><strong>AGP</strong></p>
+            <p><strong>Version</strong></p>
+        </td>
+        <td>
+            <p><strong>distributionUrl (Gradle)</strong></p>
+        </td>
+        <td>
+            <p><strong>JDK</strong></p>
+            <p><strong>Version</strong></p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <p>1.0.0</p>
+        </td>
+        <td>
+            <p>3.41.4</p>
+        </td>
+        <td>
+            <p>2.1.0</p>
+        </td>
+        <td>
+            <p>8.9.1</p>
+        </td>
+        <td>
+            <p>8.12</p>
+        </td>
+        <td>
+            <p>17</p>
+        </td>
+    </tr>
+</table>
+<p>
+    The Gradle column matches the version referenced by <code>distributionUrl</code> in
+    <code>android/gradle/wrapper/gradle-wrapper.properties</code> shipped with this product.
+</p>
+<h2 id="need-help">Need Help?</h2>
+<p>If you have any questions about the changes or need assistance with updates, please contact our support
+    team.<br />Platform : Whatsapp<br />App developer : 97128 80093<br />Backend Developer : 9712880293</p>
+            </main>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var nav = document.querySelector(".toc");
+            if (!nav) return;
+
+            var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+            var idOrder = links.map(function (a) {
+                return decodeURIComponent(a.getAttribute("href").slice(1));
+            });
+
+            function docTop(el) {
+                var rect = el.getBoundingClientRect();
+                return rect.top + window.scrollY;
+            }
+
+            function updateActive() {
+                var pad = 32;
+                var docEl = document.documentElement;
+                var maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+                var nearBottom = maxScroll > 0 && window.scrollY >= maxScroll - 28;
+                var y = window.scrollY + pad;
+                var activeId = idOrder[0] || "";
+                var i;
+
+                if (nearBottom) {
+                    for (i = idOrder.length - 1; i >= 0; i--) {
+                        if (document.getElementById(idOrder[i])) {
+                            activeId = idOrder[i];
+                            break;
+                        }
+                    }
+                } else {
+                    for (i = 0; i < idOrder.length; i++) {
+                        var sid = idOrder[i];
+                        var sectionEl = document.getElementById(sid);
+                        if (!sectionEl) continue;
+                        var top = docTop(sectionEl);
+                        if (y >= top) activeId = sid;
+                    }
+                }
+
+                /* Hash / in-page link: prefer target when its heading is in the focal band (fixes short last sections) */
+                if (location.hash && location.hash.length > 1) {
+                    var hashId = decodeURIComponent(location.hash.slice(1));
+                    var hel = document.getElementById(hashId);
+                    if (hel) {
+                        var r = hel.getBoundingClientRect();
+                        var vh = window.innerHeight;
+                        if (r.top >= -16 && r.top < vh * 0.55) {
+                            activeId = hashId;
+                        }
+                    }
+                }
+
+                links.forEach(function (a) {
+                    var id = decodeURIComponent(a.getAttribute("href").slice(1));
+                    var on = id === activeId;
+                    a.classList.toggle("is-current", on);
+                    if (on) a.setAttribute("aria-current", "location");
+                    else a.removeAttribute("aria-current");
+                });
+            }
+
+            var ticking = false;
+            function onScroll() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function () {
+                        updateActive();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }
+
+            window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", updateActive);
+            window.addEventListener("hashchange", function () {
+                updateActive();
+                window.setTimeout(updateActive, 400);
+            });
+
+            nav.addEventListener("click", function (e) {
+                var t = e.target;
+                if (t.tagName !== "A" || !t.getAttribute("href")) return;
+                if (t.getAttribute("href").charAt(0) !== "#") return;
+                window.setTimeout(updateActive, 0);
+                window.setTimeout(updateActive, 400);
+            });
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", updateActive);
+            } else {
+                updateActive();
+            }
+        })();
+    </script>
+</body>
+
+</html>

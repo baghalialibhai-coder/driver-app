@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+
+import 'package:e_taxi/core/constants/app_string.dart';
+import 'package:e_taxi/core/constants/assets.dart';
+
+import 'package:e_taxi/core/theme/app_colors.dart';
+import 'package:e_taxi/commons/widgets/common_text.dart';
+import 'package:e_taxi/commons/widgets/custome_img.dart' show CustomImage;
+
+class NoDataWidget extends StatelessWidget {
+  const NoDataWidget({
+    super.key,
+    required this.icon,
+    required this.subTitle,
+    required this.title,
+    required this.onTap,
+  });
+
+  final String icon;
+  final String title;
+  final String subTitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            CustomImage(image: icon, ht: 238.h, wt: 238.w),
+            24.verticalSpace,
+            CommonText(
+              string: title,
+              fontWeight: FontWeight.w600,
+              fontSize: 16.sp,
+            ),
+            8.verticalSpace,
+            CommonText(string: subTitle, color: AppColors.textCaptionColor),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "No data" message centred in a pull-to-refresh scroll view that fills the
+/// available height.
+class RefreshableNoData extends StatelessWidget {
+  const RefreshableNoData({super.key, required this.onRefresh});
+
+  final RefreshCallback onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    return RefreshIndicator(
+      onRefresh: onRefresh,
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: NoDataWidget(
+                icon: ImagesAsset.noData,
+                title: AppString.noDataAvailable.tr,
+                subTitle: AppString.weNotFindAnything.tr,
+                onTap: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,117 @@
+name: e_taxi
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.1.0+8
+##flutter version 3.41.9
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http:
+  http_interceptor: ^3.0.0
+  connectivity_plus:
+  get: ^4.7.3
+  flutter_screenutil: ^5.9.3
+  shared_preferences: ^2.2.3
+  rxdart: ^0.28.0
+  flutter_svg: ^2.0.10+1
+  country_pickers: ^3.0.1
+  dropdown_button2: ^3.1.0
+  dotted_line: ^3.2.3
+  google_maps_flutter: ^2.12.3
+  location: ^10.0.2
+  geocoding: ^5.0.0
+  flutter_polyline_points: ^3.0.1
+  cached_network_image: ^4.0.0
+  flutter_staggered_grid_view:
+  image_picker: ^1.2.0
+  dotted_border: ^3.1.0
+  sign_in_with_apple: ^8.2.0
+  firebase_core: ^4.0.0
+  google_sign_in: ^7.2.0
+  firebase_auth: ^6.0.2
+  jwt_decoder: ^2.0.1
+  skeletonizer: ^3.0.0
+  firebase_messaging: ^16.0.2
+  flutter_local_notifications: ^22.3.1
+  geolocator: ^14.0.2
+  web_socket_channel: ^3.0.3
+  intl:
+  carousel_slider: ^5.1.1
+  url_launcher: ^6.3.2
+  package_info_plus: ^10.2.1
+  share_plus: ^13.3.0
+  webview_flutter: ^4.13.0
+  country_phone_validator: ^1.0.1
+  in_app_review:
+  permission_handler: ^13.0.2
+  path_provider:
+  open_filex: ^4.5.0
+  sms_autofill: ^2.4.1
+  pin_code_fields: ^10.0.0
+  auto_size_text: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  change_app_package_name: ^1.5.0
+
+flutter_launcher_icons:
+    android: true
+    ios: true
+    image_path: "assets/icon/ic_launcher.png"
+    adaptive_icon_foreground: "assets/icon/forground.png"
+    adaptive_icon_background: "#F1A309"  # Change to your brand color
+    remove_alpha_ios: true
+
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/font/
+    - assets/images/
+    - assets/images/auth/
+    - assets/images/bottom_nav/
+    - assets/images/vehicles/
+    - assets/images/payment/
+    - assets/images/location/
+    - assets/images/arrows/
+    - assets/images/brand/
+    - assets/images/onboarding/
+    - assets/images/emojis/
+    - assets/images/flags/
+    - assets/images/status/
+    - assets/images/other_images/
+    - assets/images/profile_menu/
+    - assets/images/safety/
+    - assets/images/contact_driver/
+    - assets/images/dialogs/
+    - assets/images/refer_earn/
+    - assets/images/saved_places/
+    - assets/images/home/
+    - assets/images/book_vehicle/
+    - assets/images/ride/
+    - assets/
+
+
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/font/OutfitRegular.ttf
+          weight: 400
+        - asset: assets/font/OutfitMedium.ttf
+          weight: 500
+        - asset: assets/font/OutfitSemiBold.ttf
+          weight: 600
+        - asset: assets/font/OutfitBold.ttf
+          weight: 700
